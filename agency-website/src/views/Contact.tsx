@@ -9,7 +9,8 @@ export default function Contact() {
     name: "",
     email: "",
     service: "",
-    message: ""
+    message: "",
+    website_hp: "" // Invisible honeypot field
   });
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -20,6 +21,16 @@ export default function Contact() {
     e.preventDefault();
     if (isLoading) return;
     
+    // Honeypot spam defense: silently discard automated bot submissions
+    if (formData.website_hp && formData.website_hp.trim().length > 0) {
+      console.warn("Spam bot submission blocked by honeypot.");
+      setIsSuccess(true);
+      setFormData({ name: "", email: "", service: "", message: "", website_hp: "" });
+      formStartedRef.current = false;
+      setTimeout(() => setIsSuccess(false), 5000);
+      return;
+    }
+
     setIsLoading(true);
     setErrorMessage("");
     
@@ -37,6 +48,7 @@ export default function Contact() {
       submissionData.append("message", formData.message);
       submissionData.append("subject", `Sovereign Inquiry: ${formData.service} from ${formData.name}`);
       submissionData.append("from_name", "Asif Digital Sovereign Intake");
+      submissionData.append("botcheck", ""); // Web3Forms native botcheck validation
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -45,14 +57,32 @@ export default function Contact() {
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) throw new Error(result?.message || "Submission failed");
 
-      // Confirmed GA4 conversion tracking: single generate_lead event
-      trackEvent("generate_lead", {
+      const normalizedEmail = formData.email.trim().toLowerCase();
+      const normalizedNameDigits = (formData.name || "").replace(/\D/g, "");
+      const normalizedMessageDigits = (formData.message || "").replace(/\D/g, "");
+      const isInternalTest = normalizedEmail.endsWith("@asifdigital.agency") ||
+        (normalizedNameDigits.length >= 9 && normalizedNameDigits.endsWith("545866765")) ||
+        (normalizedMessageDigits.length >= 9 && normalizedMessageDigits.endsWith("545866765"));
+
+      // Provider explicit acceptance event
+      trackEvent("lead_api_accepted", {
         form_name: "Contact Audit Intake Form",
         service_name: formData.service || "Strategic Audit",
-        lead_type: "contact_form"
+        lead_type: "contact_form",
+        is_internal_test: isInternalTest
       });
+
+      // Track conversion strictly for genuine visitors; suppress completely for internal tests
+      if (!isInternalTest) {
+        trackEvent("generate_lead", {
+          form_name: "Contact Audit Intake Form",
+          service_name: formData.service || "Strategic Audit",
+          lead_type: "contact_form"
+        });
+      }
+
       setIsSuccess(true);
-      setFormData({ name: "", email: "", service: "", message: "" });
+      setFormData({ name: "", email: "", service: "", message: "", website_hp: "" });
       formStartedRef.current = false;
       setTimeout(() => setIsSuccess(false), 6000);
     } catch (error: any) {
@@ -206,6 +236,20 @@ export default function Contact() {
             </AnimatePresence>
 
             <form onSubmit={handleSubmit} className="space-y-8">
+              {/* Invisible Honeypot Spam Shield (Inaccessible to human visitors) */}
+              <div className="hidden" aria-hidden="true" style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0 }}>
+                <label htmlFor="website_hp">Leave this operational field blank</label>
+                <input
+                  type="text"
+                  id="website_hp"
+                  name="website_hp"
+                  value={formData.website_hp}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">

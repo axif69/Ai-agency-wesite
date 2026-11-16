@@ -54,92 +54,126 @@ export async function POST(req: Request) {
       formattedHistory = transcript.slice(0, 2000);
     }
 
-    // 1. DISPATCH TO TELEGRAM
+    // 1. DISPATCH TO TELEGRAM (if configured)
     const tgToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
     const tgChatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
 
-    const cleanPhoneDigits = cleanContact.replace(/[^0-9]/g, '');
-    const waQuickLink = cleanPhoneDigits.length >= 8 ? `https://wa.me/${cleanPhoneDigits}` : '';
+    let telegramDelivered = false;
+    let telegramConfigured = Boolean(tgToken && tgChatId);
 
-    const tgMessage = [
-      '🔥 <b>NEW QUALIFIED LEAD FROM KHALID AI</b>',
-      '',
-      `📱 <b>Contact:</b> <code>${cleanContact}</code>`,
-      name ? `👤 <b>Name:</b> ${name}` : '',
-      service ? `💼 <b>Interest:</b> ${service}` : '',
-      `🌐 <b>Source Page:</b> <code>${page || '/'}</code>`,
-      `⏰ <b>Time:</b> ${timestampStr}`,
-      waQuickLink ? `\n⚡ <b>Quick WhatsApp:</b> <a href="${waQuickLink}">Click to Chat</a>` : '',
-      '',
-      '💬 <b>Recent Conversation:</b>',
-      `<pre>${formattedHistory || cleanContact}</pre>`
-    ].filter(Boolean).join('\n');
+    if (telegramConfigured) {
+      try {
+        const cleanPhoneDigits = cleanContact.replace(/[^0-9]/g, '');
+        const waQuickLink = cleanPhoneDigits.length >= 8 ? `https://wa.me/${cleanPhoneDigits}` : '';
 
-    const telegramPromise = fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: tgChatId,
-        text: tgMessage,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true
-      })
-    }).catch(err => console.error('Telegram dispatch error:', err));
+        const tgMessage = [
+          '🔥 <b>NEW QUALIFIED LEAD FROM KHALID AI</b>',
+          '',
+          `📱 <b>Contact:</b> <code>${cleanContact}</code>`,
+          name ? `👤 <b>Name:</b> ${name}` : '',
+          service ? `💼 <b>Interest:</b> ${service}` : '',
+          `🌐 <b>Source Page:</b> <code>${page || '/'}</code>`,
+          `⏰ <b>Time:</b> ${timestampStr}`,
+          waQuickLink ? `\n⚡ <b>Quick WhatsApp:</b> <a href="${waQuickLink}">Click to Chat</a>` : '',
+          '',
+          '💬 <b>Recent Conversation:</b>',
+          `<pre>${formattedHistory || cleanContact}</pre>`
+        ].filter(Boolean).join('\n');
 
-    // 2. DISPATCH TO WEB3FORMS (EMAIL)
-    const web3Key = (process.env.WEB3FORMS_ACCESS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '').trim();
-    
-    let emailPromise: Promise<any> = Promise.resolve();
-    if (web3Key) {
-      const formData = new FormData();
-      formData.append('access_key', web3Key);
-      formData.append('name', name || 'Website Visitor (Khalid Chat)');
-      formData.append('email', cleanContact.includes('@') ? cleanContact : 'khalid-lead@asifdigital.agency');
-      formData.append('phone', cleanContact);
-      formData.append('subject', `🔥 New Khalid Lead: ${cleanContact} on ${page || '/'}`);
-      formData.append('from_name', 'Khalid AI Assistant');
-      formData.append('message', [
-        `Source Page: ${page || '/'}`,
-        `Captured At: ${timestampStr}`,
-        `Contact: ${cleanContact}`,
-        `Interest: ${service || 'Strategic AI Solutions'}`,
-        '--- Chat History ---',
-        formattedHistory
-      ].join('\n\n'));
+        const tgRes = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: tgChatId,
+            text: tgMessage,
+            parse_mode: 'HTML',
+            disable_web_page_preview: true
+          })
+        });
 
-      emailPromise = fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Origin': 'https://www.asifdigital.agency',
-          'Referer': 'https://www.asifdigital.agency'
-        },
-        body: formData
-      }).catch(err => console.error('Web3Forms dispatch error:', err));
+        if (tgRes.ok) {
+          const tgData = await tgRes.json().catch(() => null);
+          telegramDelivered = Boolean(tgData?.ok);
+        } else {
+          console.error(`Telegram dispatch failed with HTTP ${tgRes.status}`);
+        }
+      } catch (err: any) {
+        console.error('Telegram dispatch network error:', err?.message || 'unknown');
+      }
     }
 
-    // 3. OPTIONAL CUSTOM WEBHOOK
+    // 2. OPTIONAL CUSTOM WEBHOOK (if configured)
     const webhookUrl = (process.env.LEAD_WEBHOOK_URL || '').trim();
-    let webhookPromise: Promise<any> = Promise.resolve();
-    if (webhookUrl) {
-      webhookPromise = fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          source: 'khalid_chatbot',
-          contact: cleanContact,
-          name,
-          service,
-          page,
-          transcript: formattedHistory,
-          timestamp: new Date().toISOString()
-        })
-      }).catch(err => console.error('Custom webhook dispatch error:', err));
+    let webhookDelivered = false;
+    let webhookConfigured = Boolean(webhookUrl);
+
+    if (webhookConfigured) {
+      try {
+        const webhookRes = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            source: 'khalid_chatbot',
+            contact: cleanContact,
+            name,
+            service,
+            page,
+            transcript: formattedHistory,
+            timestamp: new Date().toISOString()
+          })
+        });
+        webhookDelivered = webhookRes.ok;
+      } catch (err: any) {
+        console.error('Custom webhook dispatch error:', err?.message || 'unknown');
+      }
     }
 
-    // Run notifications concurrently
-    await Promise.allSettled([telegramPromise, emailPromise, webhookPromise]);
+    // 3. STRUCTURED CHANNEL STATUS EVALUATION
+    const channels = {
+      telegram: telegramConfigured ? (telegramDelivered ? 'delivered' : 'failed') : 'unconfigured',
+      webhook: webhookConfigured ? (webhookDelivered ? 'delivered' : 'failed') : 'unconfigured'
+    };
 
-    return NextResponse.json({ success: true });
+    const configuredCount = (telegramConfigured ? 1 : 0) + (webhookConfigured ? 1 : 0);
+    const deliveredCount = (telegramDelivered ? 1 : 0) + (webhookDelivered ? 1 : 0);
+
+    // Case A: No server notification channels configured
+    if (configuredCount === 0) {
+      return NextResponse.json({
+        success: false,
+        status: 'unconfigured',
+        message: 'No server notification channels currently configured',
+        channels
+      }, { status: 503 });
+    }
+
+    // Case B: All configured channels succeeded
+    if (deliveredCount === configuredCount) {
+      return NextResponse.json({
+        success: true,
+        status: 'success',
+        deliveredCount,
+        channels
+      }, { status: 200 });
+    }
+
+    // Case C: Partial delivery (at least one succeeded, at least one failed)
+    if (deliveredCount > 0) {
+      return NextResponse.json({
+        success: true,
+        status: 'partial',
+        deliveredCount,
+        channels
+      }, { status: 200 });
+    }
+
+    // Case D: Complete failure (configured channels failed to deliver)
+    return NextResponse.json({
+      success: false,
+      status: 'failed',
+      error: 'All configured server notification channels failed',
+      channels
+    }, { status: 502 });
   } catch (error: any) {
     console.error('Lead Capture Route Error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

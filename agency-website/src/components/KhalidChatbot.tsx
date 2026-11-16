@@ -30,7 +30,7 @@ BILINGUAL ARABIC & ENGLISH CAPABILITY:
 - Offer direct human handoff to Asif and our senior team via WhatsApp (+971 54 586 6094) or phone.
 
 LEAD CONTACT CONFIRMATION:
-- When a user shares their phone number, email, or company name, immediately acknowledge it warmly: "Got your details. I've sent this directly to Asif and our senior engineering desk. We'll reach out on WhatsApp/phone shortly."
+- When a user shares their phone number, email, or company name, acknowledge it warmly and truthfully: "Got your details. Your enquiry has been submitted to our digital intake desk. You can also tap 'Forward Summary to WhatsApp' below to connect with Asif directly right away." Never claim that Asif personally read the message or that a callback is guaranteed.
 
 VERIFIED AGENCY PRICING KNOWLEDGE (ACCURATE & TRANSPARENT):
 When users ask about pricing or costs, always give the exact, honest figures that match our website in UAE Dirhams (AED):
@@ -390,55 +390,97 @@ export default function KhalidChatbot() {
     const emailMatch = userMessageContent.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
     const rawContact = emailMatch ? emailMatch[0] : (phoneMatch && phoneMatch[0].replace(/\D/g, '').length >= 7 ? phoneMatch[0].trim() : null);
 
+    let notificationStatus: 'none' | 'success' | 'partial' | 'failed' = 'none';
+
     if (rawContact && !leadDispatchedRef.current.has(rawContact)) {
       leadDispatchedRef.current.add(rawContact);
       setLeadData(prev => ({ ...prev, contact: rawContact }));
 
-      // 1. Direct client-side dispatch to Web3Forms (guarantees email delivery to hello@asifdigital.agency)
-      try {
-        const submissionData = new FormData();
-        submissionData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "3fcd0399-3b92-41b4-b3f4-1d8160e70686");
-        submissionData.append("name", leadData.name || "Khalid Chat Visitor");
-        submissionData.append("email", rawContact.includes("@") ? rawContact : "khalid-lead@asifdigital.agency");
-        submissionData.append("phone", rawContact);
-        submissionData.append("subject", `🔥 New Khalid Chat Lead: ${rawContact} on ${pathname || '/'}`);
-        submissionData.append("from_name", "Khalid AI Strategic Intake");
-        submissionData.append("message", `Direct Lead Contact: ${rawContact}\nSource Page: ${pathname || '/'}\nCaptured At: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Dubai' })} GST\n\n--- Chat History ---\n${messages.map(m => `${m.role === 'user' ? 'Client' : 'Khalid'}: ${m.text}`).join('\n')}\nClient: ${userMessageContent}`);
+      // 1. Direct client-side dispatch to Web3Forms (verified delivery path to hello@asifdigital.agency)
+      const clientEmailPromise = (async (): Promise<boolean> => {
+        try {
+          const accessKey = (process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "3fcd0399-3b92-41b4-b3f4-1d8160e70686").trim();
+          if (!accessKey) return false;
 
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: submissionData
-        }).catch(err => console.error("Web3Forms Chat Dispatch Error:", err));
-      } catch (e) {
-        console.error("Client Web3Forms Error:", e);
+          const submissionData = new FormData();
+          submissionData.append("access_key", accessKey);
+          submissionData.append("name", leadData.name || "Khalid Chat Visitor");
+          submissionData.append("email", rawContact.includes("@") ? rawContact : "khalid-lead@asifdigital.agency");
+          submissionData.append("phone", rawContact);
+          submissionData.append("subject", `🔥 New Khalid Chat Lead: ${rawContact} on ${pathname || '/'}`);
+          submissionData.append("from_name", "Khalid AI Strategic Intake");
+          submissionData.append("message", `Direct Lead Contact: ${rawContact}\nSource Page: ${pathname || '/'}\nCaptured At: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Dubai' })} GST\n\n--- Chat History ---\n${messages.map(m => `${m.role === 'user' ? 'Client' : 'Khalid'}: ${m.text}`).join('\n')}\nClient: ${userMessageContent}`);
+
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: submissionData
+          });
+          const result = await res.json().catch(() => null);
+          return Boolean(res.ok && result?.success);
+        } catch (err) {
+          console.error("Web3Forms Chat Dispatch Error:", err);
+          return false;
+        }
+      })();
+
+      // 2. Dispatch to backend API route for server-side Telegram alerts
+      const serverNotificationPromise = (async (): Promise<boolean> => {
+        try {
+          const res = await fetch("/api/chat/lead", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contact: rawContact,
+              name: leadData.name,
+              service: isRealEstatePage ? "Dubai Real Estate AI Architecture" : "Strategic AI Solutions",
+              transcript: [...messages, { role: "user", text: userMessageContent }],
+              page: pathname || "/"
+            })
+          });
+          const result = await res.json().catch(() => null);
+          return Boolean(res.ok && result?.success);
+        } catch (err) {
+          console.error("Server Notification Error:", err);
+          return false;
+        }
+      })();
+
+      // Concurrently await both notifications
+      const [emailOk, serverOk] = await Promise.all([clientEmailPromise, serverNotificationPromise]);
+
+      if (emailOk && serverOk) {
+        notificationStatus = 'success';
+      } else if (emailOk || serverOk) {
+        notificationStatus = 'partial';
+      } else {
+        notificationStatus = 'failed';
       }
 
-      // 2. Dispatch to backend API route for analytics and server webhooks
-      fetch("/api/chat/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contact: rawContact,
-          name: leadData.name,
-          service: isRealEstatePage ? "Dubai Real Estate AI Architecture" : "Strategic AI Solutions",
-          transcript: [...messages, { role: "user", text: userMessageContent }],
-          page: pathname || "/"
-        })
-      })
-      .then(async (res) => {
-        const result = await res.json().catch(() => null);
-        if (res.ok && result?.success) {
-          // Track conversion in GA4 only after confirmed delivery; strictly no PII
+      // Evaluate internal test status consistently across email and phone
+      const normalizedContact = rawContact.trim().toLowerCase();
+      const normalizedContactDigits = rawContact.replace(/\D/g, "");
+      const isInternalTest = normalizedContact.endsWith("@asifdigital.agency") || (normalizedContactDigits.length >= 9 && normalizedContactDigits.endsWith("545866765"));
+
+      // GA4 Event Semantics: Only track lead events when at least one delivery channel accepted the payload
+      if (emailOk || serverOk) {
+        trackEvent("lead_api_accepted", {
+          method: "khalid_chat",
+          lead_type: "chat_inquiry",
+          client_email_accepted: emailOk,
+          server_notified: serverOk,
+          is_internal_test: isInternalTest,
+          page_path: pathname || "/"
+        });
+
+        // Fire generate_lead strictly when client email dispatch succeeds and submission is not an internal test
+        if (emailOk && !isInternalTest) {
           trackEvent("generate_lead", {
             method: "khalid_chat",
             lead_type: "chat_inquiry",
             page_path: pathname || "/"
           });
         }
-      })
-      .catch(() => {
-        // Backend retry handled gracefully
-      });
+      }
     }
 
     try {
@@ -472,10 +514,19 @@ export default function KhalidChatbot() {
       const { cleanText, suggestions } = parseResponse(resultText);
       if (isSpeaking && cleanText) speak(cleanText);
 
+      let finalText = cleanText;
+      let finalSuggestions = suggestions.length > 0 ? suggestions : getSmartSuggestions(cleanText);
+
+      // Truth in delivery: If contact was shared but all notification channels failed, inform visitor honestly
+      if (rawContact && notificationStatus === 'failed') {
+        finalText = "I've noted your contact details, but our intake notification desk is currently experiencing a connection delay. To ensure Asif receives your project details directly without waiting, please tap 'Forward Summary to WhatsApp' below.";
+        finalSuggestions = ["Forward Summary to WhatsApp", "Call +971545866094"];
+      }
+
       setMessages(prev => [...prev, { 
         role: 'assistant',
-        text: cleanText,
-        suggestions: suggestions.length > 0 ? suggestions : getSmartSuggestions(cleanText)
+        text: finalText,
+        suggestions: finalSuggestions
       }]);
 
       if (cleanText.toLowerCase().includes("whatsapp") || cleanText.toLowerCase().includes("number")) {

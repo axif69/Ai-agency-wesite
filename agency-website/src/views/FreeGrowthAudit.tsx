@@ -182,6 +182,16 @@ export default function FreeGrowthAudit() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
+
+    // Honeypot spam defense: silently drop automated scrapers and bots
+    const honeypot = String(data.get("website_hp") || data.get("botcheck") || "").trim();
+    if (honeypot.length > 0) {
+      console.warn("Spam bot submission blocked by honeypot.");
+      setStatus("success");
+      form.reset();
+      return;
+    }
+
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
     const phone = String(data.get("phone") || "");
@@ -206,6 +216,7 @@ export default function FreeGrowthAudit() {
       formData.append("service", service);
       formData.append("subject", `Free Growth Audit Request: ${name} (${service})`);
       formData.append("from_name", "Asif Digital Diagnostic Intake");
+      formData.append("botcheck", ""); // Web3Forms native botcheck validation
       formData.append("message", [
         `Primary Area of Review: ${service}`,
         `Website URL: ${website}`,
@@ -219,12 +230,27 @@ export default function FreeGrowthAudit() {
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) throw new Error(result?.message || "Submission failed");
-      // Confirmed GA4 conversion tracking: single generate_lead event with non-sensitive metadata
-      trackEvent("generate_lead", {
+
+      const normalizedEmail = email.trim().toLowerCase();
+      const normalizedPhoneDigits = phone.replace(/\D/g, "");
+      const isInternalTest = normalizedEmail.endsWith("@asifdigital.agency") || (normalizedPhoneDigits.length >= 9 && normalizedPhoneDigits.endsWith("545866765"));
+
+      // Provider explicit acceptance event
+      trackEvent("lead_api_accepted", {
         form_name: "Free Growth Audit Intake Form",
         service_name: service,
-        lead_type: "diagnostic_audit"
+        lead_type: "diagnostic_audit",
+        is_internal_test: isInternalTest
       });
+
+      // Track conversion strictly for genuine visitors; suppress completely for internal tests
+      if (!isInternalTest) {
+        trackEvent("generate_lead", {
+          form_name: "Free Growth Audit Intake Form",
+          service_name: service,
+          lead_type: "diagnostic_audit"
+        });
+      }
 
       setStatus("success");
       form.reset();
@@ -298,6 +324,18 @@ export default function FreeGrowthAudit() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <input name="tool" type="hidden" value="Free Growth Audit" />
               
+              {/* Invisible Honeypot Spam Shield (Inaccessible to human visitors) */}
+              <div className="hidden" aria-hidden="true" style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0 }}>
+                <label htmlFor="audit_website_hp">Leave this operational field blank</label>
+                <input
+                  type="text"
+                  id="audit_website_hp"
+                  name="website_hp"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label htmlFor="audit-name" className="block space-y-1.5">
                   <span className="text-[11px] font-mono text-white/70 uppercase tracking-wider">Your Name *</span>
