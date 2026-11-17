@@ -1,7 +1,10 @@
 import { uaeLocations } from '../../../data/locations';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ArrowRight, MessageSquare, Monitor, Search, MapPin, Phone } from 'lucide-react';
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return uaeLocations.map((location) => ({
@@ -14,7 +17,10 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const location = uaeLocations.find((loc) => loc.slug === params.city) || uaeLocations[0];
+  const location = uaeLocations.find((loc) => loc.slug === params.city);
+  if (!location) {
+    notFound();
+  }
   const seoLocationName = location.name.match(/\(([^)]+)\)/)?.[1] || location.name;
   return {
     title: `Web Design, WhatsApp Automation & SEO ${seoLocationName} | Asif Digital`,
@@ -48,7 +54,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default function LocationPage({ params }: Props) {
-  const location = uaeLocations.find((loc) => loc.slug === params.city) || uaeLocations[0];
+  const location = uaeLocations.find((loc) => loc.slug === params.city);
+  if (!location) {
+    notFound();
+  }
 
   return (
     <div className="relative bg-[#050505] text-white min-h-screen pt-28 pb-20 overflow-hidden font-sans">
