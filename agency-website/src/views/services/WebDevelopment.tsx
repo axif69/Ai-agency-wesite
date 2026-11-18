@@ -502,6 +502,12 @@ export default function WebDevelopment() {
                 E-Commerce Website Development in Dubai &rarr;
               </Link>
             </p>
+            <p className="text-xs text-white/50 font-mono">
+              Operating in Sharjah or the Northern Emirates? Explore{" "}
+              <Link href="/web-design-sharjah" className="text-emerald-400 hover:underline">
+                custom web design and development for Sharjah businesses &rarr;
+              </Link>
+            </p>
           </div>
         </div>
       </section>

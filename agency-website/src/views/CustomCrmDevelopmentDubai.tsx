@@ -365,7 +365,11 @@ export default function CustomCrmDevelopmentDubai() {
             </div>
             <h3 className="text-lg font-serif text-white">Two-Way Accounting Synchronization</h3>
             <p className="text-xs md:text-sm text-white/70 font-light leading-relaxed">
-              When a deal stage moves to &quot;Won&quot;, our webhook middleware can automatically create draft invoices or customer records in supported accounting systems.
+              When a deal stage moves to &quot;Won&quot;, our webhook middleware can automatically trigger{" "}
+              <Link href="/ai-automation-agency-dubai" className="text-emerald-400 hover:underline">
+                end-to-end AI automation workflows
+              </Link>{" "}
+              to create draft invoices, notify account managers, or synchronize customer records across ERP backends.
             </p>
           </div>
 
