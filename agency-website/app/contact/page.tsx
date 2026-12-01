@@ -1,10 +1,10 @@
 import PageComponent from '../../src/views/Contact';
 
 export const metadata = {
-  title: "Contact Asif Digital | AI Automation Agency UAE",
-  description: "Get in touch with Asif Digital, Dubai's top AI automation and web design agency. Book a free consultation for AI, SEO, and web development services.",
+  title: "Contact Asif Digital | AI & Web Services UAE",
+  description: "Contact Asif Digital to discuss AI automation, WhatsApp chatbots, custom CRM, SEO or website development for your business in Dubai, Sharjah or the UAE.",
   alternates: {
-    canonical: "https://www.asifdigital.agency/contact"
+    canonical: "https://www.asifdigital.agency/contact/"
   }
 };
 
