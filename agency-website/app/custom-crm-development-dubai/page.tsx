@@ -1,23 +1,23 @@
 import PageComponent from '../../src/views/CustomCrmDevelopmentDubai';
 
 export const metadata = {
-  title: "Custom CRM Development Dubai | B2B & AI-Powered CRM Systems",
-  description: "Custom CRM development company in Dubai & UAE. B2B CRM software, client portals, AI-powered lead pipelines, WhatsApp Cloud API & ERP sync. Request an audit.",
+  title: "Custom CRM Development Dubai | Asif Digital",
+  description: "Custom CRM development for Dubai and UAE businesses. Plan tailored sales pipelines, client portals, reporting and integrations around your team's actual workflow.",
   alternates: {
-    canonical: "https://www.asifdigital.agency/custom-crm-development-dubai"
+    canonical: "https://www.asifdigital.agency/custom-crm-development-dubai/"
   },
   openGraph: {
-    title: "Custom CRM Development Dubai | B2B & AI-Powered CRM Systems",
-    description: "Custom CRM development company in Dubai & UAE. B2B CRM software, client portals, AI-powered lead pipelines, WhatsApp Cloud API & ERP sync. Request an audit.",
-    url: "https://www.asifdigital.agency/custom-crm-development-dubai",
+    title: "Custom CRM Development Dubai | Asif Digital",
+    description: "Custom CRM development for Dubai and UAE businesses. Plan tailored sales pipelines, client portals, reporting and integrations around your team's actual workflow.",
+    url: "https://www.asifdigital.agency/custom-crm-development-dubai/",
     siteName: "Asif Digital",
     locale: "en_AE",
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom CRM Development Dubai | B2B & AI-Powered CRM Systems",
-    description: "Custom CRM development company in Dubai & UAE. B2B CRM software, client portals, AI-powered lead pipelines, WhatsApp Cloud API & ERP sync. Request an audit."
+    title: "Custom CRM Development Dubai | Asif Digital",
+    description: "Custom CRM development for Dubai and UAE businesses. Plan tailored sales pipelines, client portals, reporting and integrations around your team's actual workflow."
   }
 };
 
