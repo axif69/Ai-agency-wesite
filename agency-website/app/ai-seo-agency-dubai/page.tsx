@@ -1,21 +1,21 @@
 import PageComponent from '../../src/views/services/AiSeoAgencyDubai';
 
 export const metadata = {
-  title: "AI SEO Agency & Services Dubai | AEO & AI Search Optimization",
-  description: "AI SEO services and Answer Engine Optimization (AEO) in Dubai. Structure entity schema, AI Overview clarity, ChatGPT Search visibility & technical SEO. Request a free audit.",
+  title: "AI SEO & AEO Agency Dubai | Asif Digital",
+  description: "AI SEO, Answer Engine Optimization and Generative Engine Optimization for UAE businesses. Improve technical foundations, useful content and brand entity clarity.",
   alternates: {
-    canonical: "https://www.asifdigital.agency/ai-seo-agency-dubai"
+    canonical: "https://www.asifdigital.agency/ai-seo-agency-dubai/"
   },
   openGraph: {
-    title: "AI SEO Agency & Services Dubai | AEO & AI Search Optimization",
-    description: "AI SEO services and Answer Engine Optimization (AEO) in Dubai. Structure entity schema, AI Overview clarity, ChatGPT Search visibility & technical SEO. Request a free audit.",
-    url: "https://www.asifdigital.agency/ai-seo-agency-dubai",
+    title: "AI SEO & AEO Agency Dubai | Asif Digital",
+    description: "AI SEO, Answer Engine Optimization and Generative Engine Optimization for UAE businesses. Improve technical foundations, useful content and brand entity clarity.",
+    url: "https://www.asifdigital.agency/ai-seo-agency-dubai/",
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI SEO Agency & Services Dubai | AEO & AI Search Optimization",
-    description: "AI SEO services and Answer Engine Optimization (AEO) in Dubai. Structure entity schema, AI Overview clarity, ChatGPT Search visibility & technical SEO. Request a free audit."
+    title: "AI SEO & AEO Agency Dubai | Asif Digital",
+    description: "AI SEO, Answer Engine Optimization and Generative Engine Optimization for UAE businesses. Improve technical foundations, useful content and brand entity clarity."
   }
 };
 
@@ -36,7 +36,7 @@ const serviceSchema = {
     { "@type": "City", name: "Sharjah" },
     { "@type": "Country", name: "United Arab Emirates" }
   ],
-  url: "https://www.asifdigital.agency/ai-seo-agency-dubai",
+  url: "https://www.asifdigital.agency/ai-seo-agency-dubai/",
   description: "Bespoke AI SEO, Answer Engine Optimization (AEO), and LLM citation visibility for UAE enterprises seeking dominance in Google AI Overviews, ChatGPT, Perplexity, and traditional search."
 };
 
