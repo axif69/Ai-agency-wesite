@@ -1,15 +1,15 @@
 import PageComponent from '../../src/views/AiChatbotsDubai';
 
 export const metadata = {
-  title: "AI Chatbots Dubai | WhatsApp AI Automation | Asif Digital",
-  description: "Enterprise AI chatbots & WhatsApp automation in Dubai. Official Meta Cloud API, bilingual Arabic/English lead qualification & CRM integration. Book a demo.",
+  title: "AI Chatbot Development Dubai | Asif Digital",
+  description: "Explore AI chatbot and WhatsApp automation services in Dubai. Build enquiry capture, lead qualification, appointment routing and CRM handoff around your sales process.",
   alternates: {
-    canonical: "https://www.asifdigital.agency/ai-chatbots-dubai"
+    canonical: "https://www.asifdigital.agency/ai-chatbots-dubai/"
   },
   openGraph: {
-    title: "AI Chatbots Dubai | WhatsApp AI Automation | Asif Digital",
-    description: "Enterprise AI chatbots & WhatsApp automation in Dubai. Official Meta Cloud API, bilingual Arabic/English lead qualification & CRM integration. Book a demo.",
-    url: "https://www.asifdigital.agency/ai-chatbots-dubai",
+    title: "AI Chatbot Development Dubai | Asif Digital",
+    description: "Explore AI chatbot and WhatsApp automation services in Dubai. Build enquiry capture, lead qualification, appointment routing and CRM handoff around your sales process.",
+    url: "https://www.asifdigital.agency/ai-chatbots-dubai/",
     siteName: "Asif Digital: AI Automation, Web & Graphic Design",
     type: "website"
   }
