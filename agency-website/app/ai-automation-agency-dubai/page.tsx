@@ -1,23 +1,23 @@
 import PageComponent from '../../src/views/AiAutomationDubai';
 
 export const metadata = {
-  title: "AI Automation Agency Dubai | Asif Digital",
-  description: "Explore custom AI workflow automation in Dubai and the UAE. Connect lead forms, WhatsApp, CRMs and business tools to reduce repetitive work. Request a project consultation.",
+  title: "AI Automation Agency Dubai | Workflows, CRM & Pricing (2026)",
+  description: "Leading AI automation agency in Dubai & UAE. Custom workflow engineering, AI CRM pipelines, Meta WhatsApp Cloud API & ERP syncing from AED 2,500. Free audit.",
   alternates: {
-    canonical: "https://www.asifdigital.agency/ai-automation-agency-dubai/"
+    canonical: "https://www.asifdigital.agency/ai-automation-agency-dubai"
   },
   openGraph: {
-    title: "AI Automation Agency Dubai | Asif Digital",
-    description: "Explore custom AI workflow automation in Dubai and the UAE. Connect lead forms, WhatsApp, CRMs and business tools to reduce repetitive work. Request a project consultation.",
-    url: "https://www.asifdigital.agency/ai-automation-agency-dubai/",
+    title: "AI Automation Agency Dubai | Workflows, CRM & Pricing (2026)",
+    description: "Leading AI automation agency in Dubai & UAE. Custom workflow engineering, AI CRM pipelines, Meta WhatsApp Cloud API & ERP syncing from AED 2,500. Free audit.",
+    url: "https://www.asifdigital.agency/ai-automation-agency-dubai",
     siteName: "Asif Digital",
     locale: "en_AE",
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Automation Agency Dubai | Asif Digital",
-    description: "Explore custom AI workflow automation in Dubai and the UAE. Connect lead forms, WhatsApp, CRMs and business tools to reduce repetitive work. Request a project consultation."
+    title: "AI Automation Agency Dubai | Workflows, CRM & Pricing (2026)",
+    description: "Leading AI automation agency in Dubai & UAE. Custom workflow engineering, AI CRM pipelines, Meta WhatsApp Cloud API & ERP syncing from AED 2,500. Free audit."
   }
 };
 
