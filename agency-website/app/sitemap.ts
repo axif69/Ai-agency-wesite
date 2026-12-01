@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next'
 import { BLOG_POSTS } from '../src/data/blogData'
-import { uaeLocations } from '../data/locations'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.asifdigital.agency';
@@ -66,7 +65,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ai-ppc-agency-dubai",
     "/products/expirywatch",
     "/products/ticketflow"
-  ];
+
+    "/ai-real-estate-uae",
+    "/real-estate/property-management-ai-uae",
+    "/services/creative-web-design-dubai",
+    "/services/web-design-dubai-sharjah",
+    "/privacy-policy",
+    "/terms-of-service",  ];
 
   const staticUrls = routes.map((route) => {
     let priority = 0.8;
@@ -75,7 +80,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority,
     };
@@ -88,12 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const locationUrls = uaeLocations.map((location) => ({
-    url: `${baseUrl}/location/${location.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
-
-  return [...staticUrls, ...blogUrls, ...locationUrls];
+  // Programmatic neighborhood pages are intentionally excluded until each page has
+  // substantial, location-specific evidence and content beyond the shared template.
+  return [...staticUrls, ...blogUrls];
 }
