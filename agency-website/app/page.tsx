@@ -1,8 +1,8 @@
 import Home from '../src/views/Home';
 
 export const metadata = {
-  title: "Asif Digital | Websites, WhatsApp Chatbots & AI Automation UAE",
-  description: "Asif Digital Agency builds conversion-focused websites, WhatsApp assistants and AI automation systems for businesses in Dubai, Sharjah and across the UAE.",
+  title: "AI Automation Agency UAE | Asif Digital",
+  description: "Asif Digital builds AI automation, WhatsApp chatbot and custom website solutions for businesses in Dubai, Sharjah and across the UAE. Explore services and request a consultation.",
   alternates: {
     canonical: "https://www.asifdigital.agency/"
   }
