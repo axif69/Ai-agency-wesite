@@ -123,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
+              "@id": "https://www.asifdigital.agency/#organization",
               "name": "Asif Digital: AI Automation, Web & Graphic Design",
               "alternateName": "Asif Digital Agency",
               "image": "https://www.asifdigital.agency/icon-512.png",
