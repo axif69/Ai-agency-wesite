@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { BLOG_POSTS } from '../src/data/blogData'
+import { uaeLocations } from '../data/locations'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.asifdigital.agency';
@@ -92,7 +93,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Programmatic neighborhood pages are intentionally excluded until each page has
-  // substantial, location-specific evidence and content beyond the shared template.
-  return [...staticUrls, ...blogUrls];
+  const locationUrls = uaeLocations.map((location) => ({
+    url: `${baseUrl}/location/${location.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
+  return [...staticUrls, ...blogUrls, ...locationUrls];
 }
