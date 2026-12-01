@@ -31,5 +31,25 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <PageComponent />;
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.asifdigital.agency/#organization",
+    "name": "Asif Digital",
+    "url": "https://www.asifdigital.agency",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.asifdigital.agency/icon-512.png"
+    }
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <PageComponent />
+    </>
+  );
 }
