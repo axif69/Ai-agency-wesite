@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/hospitality-ai-automation-uae",
     "/ai-ppc-agency-dubai",
     "/products/expirywatch",
-    "/products/ticketflow"
+    "/products/ticketflow",
 
     "/ai-real-estate-uae",
     "/real-estate/property-management-ai-uae",
