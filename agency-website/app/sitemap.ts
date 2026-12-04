@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies",
     "/contact",
     "/free-growth-audit",
+    "/locations",
     "/portfolio",
     "/services",
     "/tools",

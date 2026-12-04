@@ -790,6 +790,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/locations" className="text-white/80 hover:text-emerald-300 transition-colors text-sm font-medium block">
+                      UAE Locations (50 Areas)
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/products/expirywatch" className="text-white/80 hover:text-emerald-300 transition-colors text-sm font-medium inline-flex items-center gap-2">
                       <span>ExpiryWatch Compliance AI</span>
                       <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
