@@ -328,7 +328,7 @@ const ParticleLogoCanvas = forwardRef<
 
     handleResize(true);
 
-    const resizeObserver = new ResizeObserver(() => handleResize(false));
+    const resizeObserver = new ResizeObserver(() => requestAnimationFrame(() => handleResize(false)));
     resizeObserver.observe(container);
 
     const handlePointer = (e: PointerEvent) => {

@@ -41,8 +41,13 @@ export default function Page() {
         "serviceType": "Operational & Technology Audit",
         "provider": {
           "@type": "Organization",
+          "@id": "https://www.asifdigital.agency/#organization",
           "name": "Asif Digital",
-          "url": "https://www.asifdigital.agency"
+          "url": "https://www.asifdigital.agency",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.asifdigital.agency/icon-512.png"
+          }
         },
         "areaServed": {
           "@type": "AdministrativeArea",

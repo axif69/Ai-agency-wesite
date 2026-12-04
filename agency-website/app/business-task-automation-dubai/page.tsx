@@ -1,13 +1,13 @@
 import PageComponent from '../../src/views/BusinessTaskAutomationDubai';
 
 export const metadata = {
-  title: "Business Task Automation Dubai | Automate Repetitive Operations & Workflows | Asif Digital",
+  title: "Business Task Automation Dubai | Asif Digital",
   description: "Automate repetitive manual business tasks in Dubai and the UAE. We engineer automated lead entry, invoice data extraction, WhatsApp reminders, and reporting pipelines. Request a workflow audit.",
   alternates: {
     canonical: "https://www.asifdigital.agency/business-task-automation-dubai"
   },
   openGraph: {
-    title: "Business Task Automation Dubai | Automate Repetitive Operations & Workflows | Asif Digital",
+    title: "Business Task Automation Dubai | Asif Digital",
     description: "Automate repetitive manual business tasks in Dubai and the UAE. Automated lead entry, invoice data extraction, WhatsApp reminders, and reporting pipelines.",
     url: "https://www.asifdigital.agency/business-task-automation-dubai",
     siteName: "Asif Digital",
@@ -16,7 +16,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Business Task Automation Dubai | Automate Repetitive Operations & Workflows | Asif Digital",
+    title: "Business Task Automation Dubai | Asif Digital",
     description: "Automate repetitive manual business tasks in Dubai and the UAE. Automated lead entry, invoice data extraction, WhatsApp reminders, and reporting pipelines."
   }
 };

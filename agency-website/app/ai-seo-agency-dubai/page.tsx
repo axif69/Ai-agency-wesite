@@ -27,8 +27,13 @@ const serviceSchema = {
   serviceType: "AI Search Engine Optimization, Answer Engine Optimization, Generative Engine Optimization",
   provider: {
     "@type": "Organization",
+    "@id": "https://www.asifdigital.agency/#organization",
     name: "Asif Digital",
-    url: "https://www.asifdigital.agency"
+    url: "https://www.asifdigital.agency",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.asifdigital.agency/icon-512.png"
+    }
   },
   areaServed: [
     { "@type": "City", name: "Dubai" },
@@ -36,7 +41,7 @@ const serviceSchema = {
     { "@type": "City", name: "Sharjah" },
     { "@type": "Country", name: "United Arab Emirates" }
   ],
-  url: "https://www.asifdigital.agency/ai-seo-agency-dubai",
+  url: "https://www.asifdigital.agency/ai-seo-agency-dubai/",
   description: "Bespoke AI SEO, Answer Engine Optimization (AEO), and LLM citation visibility for UAE enterprises seeking dominance in Google AI Overviews, ChatGPT, Perplexity, and traditional search."
 };
 

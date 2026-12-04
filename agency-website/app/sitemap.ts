@@ -65,8 +65,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/hospitality-ai-automation-uae",
     "/ai-ppc-agency-dubai",
     "/products/expirywatch",
-    "/products/ticketflow"
-  ];
+    "/products/ticketflow",
+
+    "/ai-real-estate-uae",
+    "/real-estate/property-management-ai-uae",
+    "/services/creative-web-design-dubai",
+    "/services/web-design-dubai-sharjah",
+    "/privacy-policy",
+    "/terms-of-service",  ];
 
   const staticUrls = routes.map((route) => {
     let priority = 0.8;
@@ -75,7 +81,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority,
     };
@@ -90,7 +95,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const locationUrls = uaeLocations.map((location) => ({
     url: `${baseUrl}/location/${location.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));

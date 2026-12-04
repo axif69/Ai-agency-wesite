@@ -13,27 +13,11 @@ interface SEOProps {
   author?: string;
 }
 
-const DEFAULT_FAQS = [
-  {
-    question: "Who is Asif Digital?",
-    answer: "Asif Digital is a premier AI agency in Dubai, specializing in enterprise AI automation, autonomous sales swarms, and data-sovereign intelligence for high-ticket businesses in the UAE."
-  },
-  {
-    question: "What services does Asif Digital offer in Dubai and Sharjah?",
-    answer: "We offer custom AI agent development, workflow automation, AI marketing campaigns, Arabic NLP integration, corporate branding, and professional web development optimized for local search engines."
-  },
-  {
-    question: "How do I get started with Asif Digital?",
-    answer: "You can book your free AI consultation with Asif Digital by visiting our contact page or scheduling a call to analyze your business workflows."
-  }
-];
-
 export default function SEO({ 
   schema, 
   faqSchema, 
   canonical,
 }: SEOProps) {
-  const activeFaqSchema = faqSchema && faqSchema.length > 0 ? faqSchema : DEFAULT_FAQS;
 
   return (
     <>
@@ -43,23 +27,25 @@ export default function SEO({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       )}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": activeFaqSchema.map(faq => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer
-              }
-            }))
-          })
-        }}
-      />
+      {faqSchema && faqSchema.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": faqSchema.map(faq => ({
+                "@type": "Question",
+                "name": faq.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": faq.answer
+                }
+              }))
+            })
+          }}
+        />
+      )}
       {canonical && (
         <link rel="canonical" href={canonical} />
       )}
