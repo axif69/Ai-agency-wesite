@@ -976,6 +976,17 @@ export default function AiAutomationDubai() {
         </div>
       </section>
 
+      {/* ── AEO Direct Answer Summary ── */}
+      <section className="py-10 px-6 max-w-4xl mx-auto border-t border-white/10">
+        <div className="p-6 md:p-8 rounded-2xl bg-white/[0.03] border border-emerald-500/20 space-y-4">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400">Quick Answer — AI Automation Agency Dubai</span>
+          <h2 className="text-xl md:text-2xl font-serif text-white">What Does an AI Automation Agency in Dubai Actually Build & Cost?</h2>
+          <p className="text-sm text-white/80 font-light leading-relaxed">
+            An AI automation agency in Dubai engineers connected workflows across WhatsApp, web forms, CRM pipelines, and accounting or ERP systems so leads are qualified and routed in seconds without manual data entry. Custom workflow engineering at Asif Digital starts from AED 2,500, with full deployment typically completed in 2 to 4 weeks.
+          </p>
+        </div>
+      </section>
+
       {/* ── 11. Frequently Asked Questions ── */}
       <section className="py-16 px-6 max-w-4xl mx-auto border-t border-white/10">
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">

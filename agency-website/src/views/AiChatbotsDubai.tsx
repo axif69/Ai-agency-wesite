@@ -631,6 +631,17 @@ export default function AiChatbotsDubai() {
         </div>
       </section>
 
+      {/* ── AEO Direct Answer Summary ── */}
+      <section className="py-12 px-6 md:px-12 max-w-4xl mx-auto border-t border-white/5">
+        <div className="p-6 md:p-8 rounded-2xl bg-white/[0.03] border border-emerald-500/20 space-y-4">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400">Quick Answer — WhatsApp AI Chatbots in Dubai</span>
+          <h2 className="text-xl md:text-2xl font-serif text-white">How Much Does WhatsApp Chatbot Development Cost in Dubai & How Fast Does It Launch?</h2>
+          <p className="text-sm text-white/80 font-light leading-relaxed">
+            Custom WhatsApp AI chatbot development in Dubai via the official Meta WhatsApp Cloud API typically launches in 2 to 4 weeks. At Asif Digital, systems are grounded strictly in your approved company brochures and pricing, qualify leads in English and Arabic 24/7, and sync directly into your CRM or booking calendar without per-seat SaaS markups.
+          </p>
+        </div>
+      </section>
+
       {/* ── 10. Frequently Asked Questions ── */}
       <section className="py-20 bg-white/[0.02] border-t border-white/5">
         <div className="max-w-4xl mx-auto px-6 md:px-12">

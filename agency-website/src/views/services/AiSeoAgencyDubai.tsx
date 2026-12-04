@@ -597,6 +597,17 @@ export default function AiSeoAgencyDubai() {
         </div>
       </section>
 
+      {/* ── AEO Direct Answer Summary ── */}
+      <section className="py-12 px-6 md:px-12 max-w-4xl mx-auto border-t border-white/5">
+        <div className="p-6 md:p-8 rounded-2xl bg-white/[0.03] border border-emerald-500/20 space-y-4">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400">Quick Answer — AI SEO, AEO & GEO in Dubai</span>
+          <h2 className="text-xl md:text-2xl font-serif text-white">How Does AI SEO (AEO & GEO) Help UAE Businesses Get Recommended by Google & ChatGPT?</h2>
+          <p className="text-sm text-white/80 font-light leading-relaxed">
+            AI SEO combines technical Google Search optimization with Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) so search engines and AI assistants like ChatGPT and Perplexity can verify your business entity, extract direct answers, and cite your service pages for high-intent UAE commercial queries.
+          </p>
+        </div>
+      </section>
+
       {/* ── 10. Frequently Asked Questions ── */}
       <section className="py-24 px-6 md:px-12 max-w-4xl mx-auto border-b border-white/5">
         <div className="text-center mb-16">
