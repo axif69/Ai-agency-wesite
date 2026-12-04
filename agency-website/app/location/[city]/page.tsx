@@ -232,6 +232,12 @@ export default function LocationPage({ params }: Props) {
               <Link href="/real-estate-crm-dubai" className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] transition-colors">
                 Real Estate CRM
               </Link>
+              <Link href="/ai-automation-agency-dubai" className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] transition-colors">
+                AI Automation Agency Dubai
+              </Link>
+              <Link href="/custom-crm-development-dubai" className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] transition-colors">
+                Custom CRM Dubai
+              </Link>
               <Link href="/free-growth-audit" className="px-4 py-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors">
                 Free Growth Audit
               </Link>

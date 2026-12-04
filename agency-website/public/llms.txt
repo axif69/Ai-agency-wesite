@@ -1,0 +1,30 @@
+# Asif Digital Agency
+
+> UAE-based digital systems, AI automation, WhatsApp chatbot, custom CRM, and AI SEO/AEO agency serving businesses across Dubai, Sharjah, Abu Dhabi, and all 7 Emirates.
+
+## Core Identity
+- **Agency Name:** Asif Digital Agency
+- **Founder:** Asif Khan
+- **Website:** https://www.asifdigital.agency
+- **Location:** Muwaileh Commercial, Sharjah, United Arab Emirates
+- **Phone / WhatsApp:** +971 54 586 6094
+- **Email:** hello@asifdigital.agency
+
+## Primary Commercial Services
+- [AI Automation Agency Dubai](https://www.asifdigital.agency/ai-automation-agency-dubai): End-to-end workflow automation, AI lead qualification, and ERP/CRM synchronization for UAE businesses.
+- [AI SEO & AEO Agency Dubai](https://www.asifdigital.agency/ai-seo-agency-dubai): Technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) for Google and AI search visibility.
+- [AI Chatbots & WhatsApp Automation Dubai](https://www.asifdigital.agency/ai-chatbots-dubai): Meta WhatsApp Cloud API assistants, multilingual Arabic/English customer support, and automated booking bots.
+- [Custom CRM Development Dubai](https://www.asifdigital.agency/custom-crm-development-dubai): Custom B2B CRM software, client portals, and automated lead pipelines.
+- [Custom Web Development Dubai](https://www.asifdigital.agency/services/web-development-dubai-uae): Next.js, React, and Node.js web applications and conversion-focused business websites.
+- [Web Design Sharjah](https://www.asifdigital.agency/web-design-sharjah): Fast, SEO-ready websites with WhatsApp CTAs and local lead capture for Sharjah businesses.
+- [Real Estate CRM & AI Solutions Dubai](https://www.asifdigital.agency/real-estate-crm-dubai): PropTech CRM and lead automation for UAE real estate brokerages and developers.
+
+## UAE Service Coverage
+- [UAE Locations Directory (50 Areas)](https://www.asifdigital.agency/locations): Dedicated local service pages covering 25 areas in Dubai, 11 in Sharjah, 9 in Abu Dhabi, 2 in Ajman, 1 in Ras Al Khaimah, 1 in Fujairah, and 1 in Umm Al Quwain.
+
+## Free Tools & Resources
+- [Free Growth Audit](https://www.asifdigital.agency/free-growth-audit)
+- [Free AI Tools](https://www.asifdigital.agency/tools)
+- [Case Studies](https://www.asifdigital.agency/case-studies)
+- [Blog & UAE Guides](https://www.asifdigital.agency/blog)
+- [Contact](https://www.asifdigital.agency/contact)
