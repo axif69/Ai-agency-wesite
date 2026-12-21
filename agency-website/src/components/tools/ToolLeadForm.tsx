@@ -34,8 +34,23 @@ export default function ToolLeadForm({ tool, summary, heading = "Want a Human Re
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) throw new Error(result?.message || "Submission failed");
+      const normalizedEmail = form.email.trim().toLowerCase();
+      const normalizedPhoneDigits = (form.phone || "").replace(/\D/g, "");
+      const normalizedNameDigits = (form.name || "").replace(/\D/g, "");
+      const isInternalTest = normalizedEmail.endsWith("@asifdigital.agency") ||
+        (normalizedPhoneDigits.length >= 9 && normalizedPhoneDigits.endsWith("545866765")) ||
+        (normalizedNameDigits.length >= 9 && normalizedNameDigits.endsWith("545866765"));
+
       setState("success");
-      trackEvent("generate_lead", { form_name: "Tool Lead Form", tool_name: tool, lead_type: "tool_review" });
+      trackEvent("lead_api_accepted", {
+        form_name: "Tool Lead Form",
+        tool_name: tool,
+        lead_type: "tool_review",
+        is_internal_test: isInternalTest,
+      });
+      if (!isInternalTest) {
+        trackEvent("generate_lead", { form_name: "Tool Lead Form", tool_name: tool, lead_type: "tool_review" });
+      }
     } catch {
       setState("error");
     }

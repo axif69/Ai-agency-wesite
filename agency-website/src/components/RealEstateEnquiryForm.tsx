@@ -81,13 +81,32 @@ export default function RealEstateEnquiryForm({
         );
       }
 
-      // Verified GA4 conversion event: fires strictly on accepted submission with ZERO PII
-      trackEvent("generate_lead", {
+      const normalizedEmail = formData.email.trim().toLowerCase();
+      const normalizedPhoneDigits = (formData.phone || "").replace(/\D/g, "");
+      const normalizedNameDigits = (formData.name || "").replace(/\D/g, "");
+      const normalizedMessageDigits = (formData.message || "").replace(/\D/g, "");
+      const isInternalTest = normalizedEmail.endsWith("@asifdigital.agency") ||
+        (normalizedPhoneDigits.length >= 9 && normalizedPhoneDigits.endsWith("545866765")) ||
+        (normalizedNameDigits.length >= 9 && normalizedNameDigits.endsWith("545866765")) ||
+        (normalizedMessageDigits.length >= 9 && normalizedMessageDigits.endsWith("545866765"));
+
+      trackEvent("lead_api_accepted", {
         form_name: "Real Estate CRM Inquiry Form",
         service_name: formData.primaryRequirement || "Real Estate CRM",
         lead_type: "real_estate_inquiry",
         page_path: sourcePage,
+        is_internal_test: isInternalTest,
       });
+
+      // Verified GA4 conversion event: fires strictly on accepted submission with ZERO PII
+      if (!isInternalTest) {
+        trackEvent("generate_lead", {
+          form_name: "Real Estate CRM Inquiry Form",
+          service_name: formData.primaryRequirement || "Real Estate CRM",
+          lead_type: "real_estate_inquiry",
+          page_path: sourcePage,
+        });
+      }
 
       setIsSuccess(true);
       setFormData({

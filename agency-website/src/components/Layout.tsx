@@ -57,11 +57,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) throw new Error(result?.message || "Submission failed");
 
-      // Confirmed GA4 conversion tracking: single generate_lead event
-      trackEvent("generate_lead", {
+      const normalizedEmail = footerEmail.trim().toLowerCase();
+      const normalizedBriefDigits = (footerBrief || "").replace(/\D/g, "");
+      const isInternalTest = normalizedEmail.endsWith("@asifdigital.agency") ||
+        (normalizedBriefDigits.length >= 9 && normalizedBriefDigits.endsWith("545866765"));
+
+      trackEvent("lead_api_accepted", {
         form_name: "Footer Project Brief",
-        lead_type: "footer_brief"
+        lead_type: "footer_brief",
+        is_internal_test: isInternalTest
       });
+
+      // Confirmed GA4 conversion tracking: single generate_lead event
+      if (!isInternalTest) {
+        trackEvent("generate_lead", {
+          form_name: "Footer Project Brief",
+          lead_type: "footer_brief"
+        });
+      }
 
       setIsBriefSuccess(true);
       setFooterEmail("");

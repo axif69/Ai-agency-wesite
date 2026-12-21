@@ -278,11 +278,27 @@ export default function SovereignSalesAgent() {
         );
       }
 
-      trackEvent("generate_lead", {
+      const normalizedEmail = cleanEmail.toLowerCase();
+      const normalizedNameDigits = (cleanName || "").replace(/\D/g, "");
+      const normalizedMessageDigits = (cleanMessage || "").replace(/\D/g, "");
+      const isInternalTest = normalizedEmail.endsWith("@asifdigital.agency") ||
+        (normalizedNameDigits.length >= 9 && normalizedNameDigits.endsWith("545866765")) ||
+        (normalizedMessageDigits.length >= 9 && normalizedMessageDigits.endsWith("545866765"));
+
+      trackEvent("lead_api_accepted", {
         form_name: "Sovereign Private Demo Request",
         service_name: "Sovereign AI Sales Agent Walkthrough",
         lead_type: "sovereign_demo",
+        is_internal_test: isInternalTest,
       });
+
+      if (!isInternalTest) {
+        trackEvent("generate_lead", {
+          form_name: "Sovereign Private Demo Request",
+          service_name: "Sovereign AI Sales Agent Walkthrough",
+          lead_type: "sovereign_demo",
+        });
+      }
 
       setSubmitSuccess(true);
       setFormData({
