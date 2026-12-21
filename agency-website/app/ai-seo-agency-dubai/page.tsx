@@ -1,21 +1,21 @@
 import PageComponent from '../../src/views/services/AiSeoAgencyDubai';
 
 export const metadata = {
-  title: "AI SEO Agency & Services Dubai | AEO & AI Search Optimization",
-  description: "AI SEO services and Answer Engine Optimization (AEO) in Dubai. Structure entity schema, AI Overview clarity, ChatGPT Search visibility & technical SEO. Request a free audit.",
+  title: "AI SEO & AEO Agency Dubai | Rank in Google & ChatGPT",
+  description: "Get your Dubai business cited by ChatGPT, Perplexity & Google AI Overviews. Technical SEO, AEO & entity schema built for UAE growth. Free audit.",
   alternates: {
     canonical: "https://www.asifdigital.agency/ai-seo-agency-dubai"
   },
   openGraph: {
-    title: "AI SEO Agency & Services Dubai | AEO & AI Search Optimization",
-    description: "AI SEO services and Answer Engine Optimization (AEO) in Dubai. Structure entity schema, AI Overview clarity, ChatGPT Search visibility & technical SEO. Request a free audit.",
+    title: "AI SEO & AEO Agency Dubai | Rank in Google & ChatGPT",
+    description: "Get your Dubai business cited by ChatGPT, Perplexity & Google AI Overviews. Technical SEO, AEO & entity schema built for UAE growth. Free audit.",
     url: "https://www.asifdigital.agency/ai-seo-agency-dubai",
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI SEO Agency & Services Dubai | AEO & AI Search Optimization",
-    description: "AI SEO services and Answer Engine Optimization (AEO) in Dubai. Structure entity schema, AI Overview clarity, ChatGPT Search visibility & technical SEO. Request a free audit."
+    title: "AI SEO & AEO Agency Dubai | Rank in Google & ChatGPT",
+    description: "Get your Dubai business cited by ChatGPT, Perplexity & Google AI Overviews. Technical SEO, AEO & entity schema built for UAE growth. Free audit."
   }
 };
 
