@@ -1,14 +1,14 @@
 import PageComponent from '../../src/views/AiMarketingDubai';
 
 export const metadata = {
-  title: "AI Marketing Agency Dubai | Paid Ads, Funnels & Attribution",
-  description: "AI marketing agency in Dubai specializing in paid advertising management, Meta Conversions API, Google offline conversion tracking, and automated WhatsApp intake funnels.",
+  title: "AI Marketing Agency Dubai | Paid Ads, Funnels & WhatsApp",
+  description: "AI marketing agency in Dubai for Google & Meta paid ads, server-side attribution & automated WhatsApp intake funnels. Request a performance audit.",
   alternates: {
     canonical: "https://www.asifdigital.agency/ai-marketing-dubai"
   },
   openGraph: {
-    title: "AI Marketing Agency Dubai | Paid Ads, Funnels & Attribution",
-    description: "AI marketing agency in Dubai specializing in paid advertising management, Meta Conversions API, Google offline conversion tracking, and automated WhatsApp intake funnels.",
+    title: "AI Marketing Agency Dubai | Paid Ads, Funnels & WhatsApp",
+    description: "AI marketing agency in Dubai for Google & Meta paid ads, server-side attribution & automated WhatsApp intake funnels. Request a performance audit.",
     url: "https://www.asifdigital.agency/ai-marketing-dubai",
     siteName: "Asif Digital",
     type: "website"

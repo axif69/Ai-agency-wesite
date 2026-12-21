@@ -1,14 +1,14 @@
 import PageComponent from '../../src/views/CustomCrmDevelopmentDubai';
 
 export const metadata = {
-  title: "Custom CRM Development Dubai | B2B & AI-Powered CRM Systems",
-  description: "Custom CRM development company in Dubai & UAE. B2B CRM software, client portals, AI-powered lead pipelines, WhatsApp Cloud API & ERP sync. Request an audit.",
+  title: "Custom & AI-Powered CRM Development Dubai | No Per-Seat Fee",
+  description: "Custom B2B CRM software in Dubai with AI lead qualification, WhatsApp Cloud API & ERP sync (Odoo, Zoho, SAP). Zero per-seat fees. Request a free audit.",
   alternates: {
     canonical: "https://www.asifdigital.agency/custom-crm-development-dubai"
   },
   openGraph: {
-    title: "Custom CRM Development Dubai | B2B & AI-Powered CRM Systems",
-    description: "Custom CRM development company in Dubai & UAE. B2B CRM software, client portals, AI-powered lead pipelines, WhatsApp Cloud API & ERP sync. Request an audit.",
+    title: "Custom & AI-Powered CRM Development Dubai | No Per-Seat Fee",
+    description: "Custom B2B CRM software in Dubai with AI lead qualification, WhatsApp Cloud API & ERP sync (Odoo, Zoho, SAP). Zero per-seat fees. Request a free audit.",
     url: "https://www.asifdigital.agency/custom-crm-development-dubai",
     siteName: "Asif Digital",
     locale: "en_AE",
@@ -16,8 +16,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom CRM Development Dubai | B2B & AI-Powered CRM Systems",
-    description: "Custom CRM development company in Dubai & UAE. B2B CRM software, client portals, AI-powered lead pipelines, WhatsApp Cloud API & ERP sync. Request an audit."
+    title: "Custom & AI-Powered CRM Development Dubai | No Per-Seat Fee",
+    description: "Custom B2B CRM software in Dubai with AI lead qualification, WhatsApp Cloud API & ERP sync (Odoo, Zoho, SAP). Zero per-seat fees. Request a free audit."
   }
 };
 
