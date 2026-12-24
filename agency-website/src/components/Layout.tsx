@@ -240,6 +240,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         <div className="text-[11px] text-white/50">Direct contractor enquiries with 0% commission</div>
                       </Link>
                       <Link 
+                        href="/services/clinic-lead-generation-uae" 
+                        className="text-white/90 hover:text-emerald-300 transition-all text-[13.5px] font-medium block py-2.5 hover:pl-1.5 duration-200 border-b border-white/5"
+                      >
+                        <div className="font-semibold text-white">Clinic Lead Gen &amp; WhatsApp AI</div>
+                        <div className="text-[11px] text-white/50">Dental, dermatology &amp; aesthetic patient intake</div>
+                      </Link>
+                      <Link 
                         href="/ai-seo-agency-dubai" 
                         className="text-white/90 hover:text-emerald-300 transition-all text-[13.5px] font-medium block py-2.5 hover:pl-1.5 duration-200 border-b border-white/5"
                       >
@@ -532,6 +539,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <Link href="/services/interior-fitout-lead-generation-uae" onClick={() => setIsMenuOpen(false)} className="min-h-[44px] flex items-center text-[14px] text-emerald-400 hover:text-emerald-300 transition-colors font-medium">
                       Fitout &amp; Renovation Lead Gen
                     </Link>
+                    <Link href="/services/clinic-lead-generation-uae" onClick={() => setIsMenuOpen(false)} className="min-h-[44px] flex items-center text-[14px] text-emerald-400 hover:text-emerald-300 transition-colors font-medium">
+                      Clinic Lead Gen &amp; WhatsApp AI
+                    </Link>
                     <Link href="/ai-seo-agency-dubai" onClick={() => setIsMenuOpen(false)} className="min-h-[44px] flex items-center text-[14px] text-white/80 hover:text-emerald-300 transition-colors">
                       AI SEO, AEO &amp; Search Visibility
                     </Link>
@@ -622,6 +632,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </Link>
                     <Link href="/services/interior-fitout-lead-generation-uae" onClick={() => setIsMenuOpen(false)} className="min-h-[44px] flex items-center text-[14px] text-white/80 hover:text-emerald-300 transition-colors">
                       Interior Fitout Lead Gen UAE
+                    </Link>
+                    <Link href="/services/clinic-lead-generation-uae" onClick={() => setIsMenuOpen(false)} className="min-h-[44px] flex items-center text-[14px] text-white/80 hover:text-emerald-300 transition-colors">
+                      Clinic Lead Gen UAE
                     </Link>
                     <Link href="/services" onClick={() => setIsMenuOpen(false)} className="min-h-[44px] flex items-center text-[13px] font-mono text-emerald-400 hover:text-emerald-300 transition-colors pt-1">
                       View All Pillars →
@@ -775,6 +788,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <li>
                     <Link href="/services/interior-fitout-lead-generation-uae" className="text-white/80 hover:text-emerald-300 transition-colors text-sm font-medium block">
                       Interior Fitout Lead Gen UAE
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/clinic-lead-generation-uae" className="text-white/80 hover:text-emerald-300 transition-colors text-sm font-medium block">
+                      Clinic Lead Gen UAE
                     </Link>
                   </li>
                   <li>
